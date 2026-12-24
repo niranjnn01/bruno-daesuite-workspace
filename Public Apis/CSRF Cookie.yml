@@ -1,0 +1,19 @@
+info:
+  name: CSRF Cookie
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: http://daesuite.local/sanctum/csrf-cookie
+  headers:
+    - name: Accept
+      value: application/json
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

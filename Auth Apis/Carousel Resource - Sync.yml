@@ -1,0 +1,52 @@
+info:
+  name: Carousel Resource - Sync
+  type: http
+  seq: 28
+
+http:
+  method: PATCH
+  url: "{{api_url}}/carousels/1/relationships/uploaded-resources"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": [
+          
+          {
+              "type":"uploaded-resources", 
+              "id":"1", 
+              "meta": {
+                  "pivot": {
+                      "order": "2"
+                   }
+              }
+          },
+          {"type":"uploaded-resources", "id":"4", "meta": {
+              "pivot": {
+                "order": "4"
+              }
+            }},
+          {"type":"uploaded-resources", "id":"5", "meta": {
+              "pivot": {
+                "order": "1"
+              }
+            }}
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

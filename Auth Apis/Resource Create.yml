@@ -1,0 +1,32 @@
+info:
+  name: Resource Create
+  type: http
+  seq: 52
+
+http:
+  method: POST
+  url: "{{api_url}}/uploaded-resources/-actions/upload"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+      disabled: true
+    - name: Content-Type
+      value: application/vnd.api+json
+      disabled: true
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - /home/rakesh/Downloads/SamplePictures/image_47.jpg
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

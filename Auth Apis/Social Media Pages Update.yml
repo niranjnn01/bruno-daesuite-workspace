@@ -1,0 +1,35 @@
+info:
+  name: Social Media Pages Update
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{api_url}}/social-media-pages/2"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "social-media-pages",
+          "id":"2",
+          "attributes": {
+            "name": "Daesuite Official facebook alterted"
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

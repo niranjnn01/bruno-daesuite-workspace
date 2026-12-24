@@ -1,0 +1,23 @@
+info:
+  name: FAQ List
+  type: http
+  seq: 22
+
+http:
+  method: GET
+  url: "{{api_url}}/faqs/2"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

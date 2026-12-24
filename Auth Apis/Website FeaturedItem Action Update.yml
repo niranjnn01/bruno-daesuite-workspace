@@ -1,0 +1,38 @@
+info:
+  name: Website FeaturedItem Action Update
+  type: http
+  seq: 15
+
+http:
+  method: PATCH
+  url: "{{api_url}}/featured-item-actions/6"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "featured-item-actions",
+          "id": "6",
+          "attributes": {
+            "label": "Siz is the name",
+            "url": "https://example.com/collection",
+            "openInNewTab": true,
+            "style": "secondary"
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

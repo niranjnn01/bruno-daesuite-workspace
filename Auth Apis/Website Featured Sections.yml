@@ -1,0 +1,38 @@
+info:
+  name: Website Featured Sections
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{api_url}}/featured-sections"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "featured-sections",
+          "attributes": {
+            "page": "home",
+            "name": "homepage-hero",
+            "title": "Discover Something New",
+            "description": "Explore our latest offerings, updates and experiences.",
+            "isActive": true
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

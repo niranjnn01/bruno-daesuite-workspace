@@ -1,0 +1,28 @@
+info:
+  name: Enqlead Delete
+  type: http
+  seq: 18
+
+http:
+  method: DELETE
+  url: "{{api_url}}/enq-leads/1"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: ""
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

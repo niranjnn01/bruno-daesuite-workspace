@@ -1,0 +1,33 @@
+info:
+  name: Carousel Resource - Associate
+  type: http
+  seq: 27
+
+http:
+  method: POST
+  url: "{{api_url}}/carousels/1/relationships/uploaded-resources"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": [
+          {"type":"uploaded-resources", "id":"1"},
+          {"type":"uploaded-resources", "id":"2"},
+          {"type":"uploaded-resources", "id":"3"}
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

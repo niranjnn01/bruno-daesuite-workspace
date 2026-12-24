@@ -1,0 +1,18 @@
+opencollection: 1.0.0
+
+info:
+  name: Auth Apis
+
+request:
+  auth:
+    type: bearer
+    token: "{{jwt_token}}"
+  scripts:
+    - type: before-request
+      code: req.setHeader("X-Tenant", bru.getGlobalEnvVar("tenant_uuid"));
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

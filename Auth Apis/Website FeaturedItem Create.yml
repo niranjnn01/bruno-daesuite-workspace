@@ -1,0 +1,51 @@
+info:
+  name: Website FeaturedItem Create
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{api_url}}/featured-items"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "featured-items",
+          "attributes": {
+              "name": "affordable-and-scalable",
+              "eyebrow": "Start Small, Grow Without Limits",
+              "title": "Affordable & Scalable",
+              "description": "Access the features you need today without paying for what you don't. Start with essential business operations and expand as your business grows, keeping technology costs practical and predictable.",  
+          "mediaType": "icon",
+          "media": "trending-up",
+          "mediaUrl": null,
+            "openInNewTab": false,
+            "sortOrder": 0,
+            "isActive": true
+          },  
+          "relationships": {
+            "section": {              
+              "data": {
+                "type": "featured-sections",
+                "id": "1"
+              }
+            }
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

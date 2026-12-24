@@ -1,0 +1,47 @@
+info:
+  name: Social Media Pages
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{api_url}}/social-media-pages"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "social-media-pages",
+          "attributes": {
+            "platform": "instagram",
+            "name": "Instagram",
+            "handle": "shanthiniketanschool",
+            "url": "https://www.instagram.com/shanthiniketanschool?igsh=YzUzZmJuZG5tdWl3",
+            "externalId": "YzUzZmJuZG5tdWl3",
+            "isPrimary": true
+          },
+          "relationships": {
+            "sociable": {
+              "data": {
+                "type": "organizations",
+                "id": "1"
+              }
+            }
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

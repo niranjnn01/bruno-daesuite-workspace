@@ -1,0 +1,51 @@
+info:
+  name: Website FeaturedItem Action Delete
+  type: http
+  seq: 16
+
+http:
+  method: DELETE
+  url: "{{api_url}}/featured-item-actions/1"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "featured-items",
+          "id": "1",
+          "attributes": {
+            "eyebrow": "Welcome",
+            "title": "Discover More with Us updated",
+            "description": "Discover our latest offerings, updates and experiences. updated",
+            "mediaType": "image",
+            "media": "homepage/hero-updated.jpg",
+            "mediaUrl": "https://example.com/images/hero-updated.jpg",
+            "openInNewTab": true,
+            "sortOrder": 1,
+            "isActive": true
+          },
+          "relationships": {
+            "section": {
+              "data": {
+                "type": "featured-sections",
+                "id": "1"
+              }
+            }
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

@@ -1,0 +1,48 @@
+info:
+  name: Enqlead Listing
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: "{{api_url}}/enq-leads"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "enq-leads",
+          "attributes": {
+            "name": "John Doe",
+            "email": "john.doe@example.com",
+            "phone": "+1-555-0123-456",
+            "message": "I'm interested in learning more about your computer science programs for the upcoming academic year.",
+            "meta": {
+              "source": "website",
+              "campaign": "summer2024",
+              "ip_address": "192.168.1.100",
+              "referrer": "https://google.com",
+              "utm_source": "google",
+              "utm_medium": "cpc",
+              "utm_campaign": "admission_drive"
+            }
+          }
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

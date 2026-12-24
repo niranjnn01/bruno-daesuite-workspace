@@ -1,0 +1,39 @@
+info:
+  name: User Update
+  type: http
+  seq: 32
+
+http:
+  method: PATCH
+  url: "{{api_url}}/users/4"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "id":"4",
+          "type": "users",
+          "attributes": {
+              "fullName":"Abhrahamni",
+              "gender":"female",
+              "birthday":"1985-12-12"
+              // "phoneE164":"+919888777777"
+
+          }
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

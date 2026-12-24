@@ -1,0 +1,50 @@
+info:
+  name: Event Create
+  type: http
+  seq: 49
+
+http:
+  method: POST
+  url: "{{api_url}}/events"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "events",
+          "attributes": {
+            "title": "econd Event",
+            "description": "vent Service Test",
+            "publishedAt": null,
+            "slug": "creating-jsonapi-resources",
+            "startingAt": "2025-07-30T18:00:00+05:30",
+            "endingAt": "2025-07-30T20:00:00+05:30",
+            "venue": "Online Webinar",
+            "admissionType": "public",
+            
+          },
+          "relationships":{
+            "eventType":{
+              "data":{
+                "type":"event-types",
+                "id":"1"
+              }
+            }
+          }
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

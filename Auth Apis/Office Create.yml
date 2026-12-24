@@ -1,0 +1,41 @@
+info:
+  name: Office Create
+  type: http
+  seq: 37
+
+http:
+  method: POST
+  url: "{{api_url}}/offices?include=address"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  params:
+    - name: include
+      value: address
+      type: query
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "offices",
+          "attributes": {
+            "name": "HQ 1 6",
+            "isHq":true
+          }
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

@@ -1,0 +1,39 @@
+info:
+  name: Enqlead Mark Spam
+  type: http
+  seq: 20
+
+http:
+  method: PATCH
+  url: "{{api_url}}/enq-leads/1"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "enq-leads",
+          "id": "1",
+          "attributes": {
+            "isSpam": true,
+            "isRead": true
+            
+          }
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

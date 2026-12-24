@@ -1,0 +1,38 @@
+info:
+  name: FAQ Create
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: "{{api_url}}/faqs"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "faqs",
+          "attributes": {
+            "title": "New doubt",
+            "description": "sldm alksmdlksamdslmsalkdmsa lsamd lsamdlkamd mdmlsamd lmsald msalkdmsa md",
+            "group": "uploads"
+          }
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

@@ -1,0 +1,45 @@
+info:
+  name: Website FeaturedItemAction Create
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{api_url}}/featured-item-actions"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "featured-item-actions",
+          "attributes": {
+            "label": "Explore never",
+            "url": "https://example.com/explore",
+            "openInNewTab": false,
+            "style": "primary"
+          },
+          "relationships": {
+            "featuredItem": {
+              "data": {
+                "type": "featured-items",
+                "id": "1"
+              }
+            }
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

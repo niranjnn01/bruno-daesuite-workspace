@@ -1,0 +1,52 @@
+info:
+  name: Website FeaturedItem Update
+  type: http
+  seq: 12
+
+http:
+  method: PATCH
+  url: "{{api_url}}/featured-items/3"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "featured-items",
+          "id": "3",
+          "attributes": {
+              "name": "simple-and-intuitive",
+              "eyebrow": "Technology That Works for Everyone",
+              "title": "Simple by Design",
+              "description": "Powerful software doesn't have to be complicated. Our intuitive, easy-to-use ERP helps you manage your business confidently, with less time spent learning software and more time focused on what matters.",
+              "mediaType": "icon",
+              "media": "layers",
+              "mediaUrl": null,
+              "openInNewTab": false,
+              "sortOrder": 1,
+              "isActive": true
+          },
+          "relationships": {
+            "section": {
+              "data": {
+                "type": "featured-sections",
+                "id": "1"
+              }
+            }
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

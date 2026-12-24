@@ -1,0 +1,37 @@
+info:
+  name: Website Featured Section Edit
+  type: http
+  seq: 7
+
+http:
+  method: PATCH
+  url: "{{api_url}}/featured-sections/1"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "featured-sections",
+          "id": "1",
+          "attributes": {
+            
+            "description": "Practical technology, designed around the way small businesses work."
+            
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

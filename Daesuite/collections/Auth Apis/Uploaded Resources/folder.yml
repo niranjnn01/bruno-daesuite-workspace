@@ -1,0 +1,7 @@
+info:
+  name: Uploaded Resources
+  type: folder
+  seq: 49
+
+request:
+  auth: inherit

@@ -1,0 +1,47 @@
+info:
+  name: JWT Login
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{mobile_api_url}}/auth/developer/login"
+  body:
+    type: json
+    data: |-
+      {
+          "email": "{{admin_email}}",
+          "password": "password"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Parse the JSON response body
+            var jsonData = res.getBody();
+
+            // Check if the token exists in the response and store it
+
+
+        if (jsonData.access_token) {
+        //     bru.setEnvVar("jwt_token", jsonData.access_token);
+        //     bru.setEnvVar("bearer_token", jsonData.access_token);
+          
+            bru.setGlobalEnvVar("jwt_token", jsonData.access_token);
+            bru.setGlobalEnvVar("bearer_token", jsonData.access_token);
+          
+
+            console.log("Active environment:", bru.getEnvName());
+            console.log("Environment token:", !!bru.getEnvVar("jwt_token"));
+            console.log("Global token:", !!bru.getGlobalEnvVar("jwt_token"));
+          
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

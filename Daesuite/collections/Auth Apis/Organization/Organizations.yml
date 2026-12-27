@@ -1,0 +1,26 @@
+info:
+  name: Organizations
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{api_url}}/organizations"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

@@ -1,0 +1,14 @@
+opencollection: 1.0.0
+info:
+  name: "Daesuite"
+  type: workspace
+
+collections:
+  - name: "Auth Apis"
+    path: "collections/Auth Apis"
+  - name: "Public Apis"
+    path: "collections/Public Apis"
+
+specs:
+
+docs: ''

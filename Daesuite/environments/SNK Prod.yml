@@ -1,0 +1,12 @@
+name: SNK Prod
+variables:
+  - name: api_url
+    value: ""
+  - name: jwt_token
+    value: ""
+  - name: bearer_token
+    value: ""
+  - name: mobile_api_url
+    value: ""
+  - name: admin_email
+    value: admin@shanthiniketanschool.com

@@ -1,0 +1,60 @@
+info:
+  name: Address Delete
+  type: http
+  seq: 29
+
+http:
+  method: DELETE
+  url: "{{api_url}}/addresses/019b3065-c3ac-7132-b409-92bdf7f8bb08"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "addresses",
+          "id":"019b3065-c3ac-7132-b409-92bdf7f8bb08",
+          "attributes": {
+            "addressLine1": "123 Second Street",
+            "addressLine2": "Apt 8C",
+            "city": "Manhatten",
+            "state": "NJ",
+          
+            "postalCode": "20001",
+            "addressType": "work",
+            "isPrimary": false
+          },
+          "relationships":{
+              "country":{
+                  "data":{
+                      "id":"2",
+                      "type":"countries"
+                  }
+                  
+                  
+              },
+              "addressable": {
+                  "data": {
+                  "type": "users",
+                  "id": "2"
+                  }
+            }
+          }
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

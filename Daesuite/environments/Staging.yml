@@ -1,0 +1,12 @@
+name: Staging
+variables:
+  - name: api_url
+    value: https://daesuite.com/api/v1
+  - name: jwt_token
+    value: ""
+  - name: bearer_token
+    value: ""
+  - name: mobile_api_url
+    value: https://daesuite.com/api/v1/m
+  - name: admin_email
+    value: admin@daesuite.com

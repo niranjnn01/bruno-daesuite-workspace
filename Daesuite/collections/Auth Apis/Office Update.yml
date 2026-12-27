@@ -1,0 +1,38 @@
+info:
+  name: Office Update
+  type: http
+  seq: 33
+
+http:
+  method: PATCH
+  url: "{{api_url}}/offices/11"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "offices",
+          "id": "11",
+          "attributes": {
+            "isHq": true,
+            "name" : "he nme"
+          }
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

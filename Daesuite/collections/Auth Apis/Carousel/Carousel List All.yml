@@ -1,0 +1,34 @@
+info:
+  name: Carousel List All
+  type: http
+  seq: 25
+
+http:
+  method: GET
+  url: "{{api_url}}/carousels"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "carousels",
+          "attributes": {
+            "name": "Carousel 1"
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

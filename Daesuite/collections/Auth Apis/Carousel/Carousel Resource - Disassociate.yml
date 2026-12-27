@@ -1,0 +1,35 @@
+info:
+  name: Carousel Resource - Disassociate
+  type: http
+  seq: 28
+
+http:
+  method: DELETE
+  url: "{{api_url}}/carousels/1/relationships/uploaded-resources"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": [
+          {"type":"uploaded-resources", "id":"1"},
+          {"type":"uploaded-resources", "id":"2"}
+          
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

@@ -1,0 +1,54 @@
+info:
+  name: Auth Logout
+  type: http
+  seq: 31
+
+http:
+  method: POST
+  url: "{{base_url}}/logout"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "admin@daesuite.local",
+        "password": "password"
+      }
+  auth:
+    type: bearer
+    token: "{{bearer_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // 1. Initialize the cookie jar
+        const jar = bru.cookies.jar();
+
+        // 2. Define your domain (Change this to your actual target domain)
+        const domainUrl = "http://daesuite.local"; 
+
+        // 3. Get the cookie from the jar asynchronously
+        jar.getCookie(domainUrl, "XSRF-TOKEN", (error, csrfCookie) => {
+            if (error || !csrfCookie) {
+                console.error("CSRF Cookie not found or access denied:", error);
+                return;
+            }
+
+            // Optional: URL decode the token if your server sends it encoded
+            const decodedToken = decodeURIComponent(csrfCookie);
+
+            // 4. Inject the token directly into the current request's header
+            req.setHeader("X-XSRF-TOKEN", decodedToken);
+
+            console.log("Successfully attached CSRF token to headers!");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

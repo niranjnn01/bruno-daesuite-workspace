@@ -1,0 +1,35 @@
+info:
+  name: Update Address
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: "{{api_url}}/addresses/01a1234b-cec8-7317-868a-a2ae31e5c8e1"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data":{
+          "type":"addresses",
+          "id":"01a1234b-cec8-7317-868a-a2ae31e5c8e1",
+          "attributes":{
+              "addressLine1": "Updated Address Line"
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

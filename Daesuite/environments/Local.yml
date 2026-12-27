@@ -1,0 +1,12 @@
+name: Local
+variables:
+  - name: api_url
+    value: http://daesuite.local/api/v1
+  - name: bearer_token
+    value: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZGFlc3VpdGUubG9jYWwvYXBpL3YxL20vYXV0aC9kZXZlbG9wZXIvbG9naW4iLCJpYXQiOjE3OTgzNjgzNzYsImV4cCI6MTc5ODM3MTk3NiwibmJmIjoxNzk4MzY4Mzc2LCJqdGkiOiJDeDhZbzZhM3FMNnM5aUtOIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.uFgUvuQL5JGnTqykiCaYlfkIrYLdNka2ZKanPUD_8b0
+  - name: mobile_api_url
+    value: http://daesuite.local/api/v1/m
+  - name: admin_email
+    value: admin@daesuite.local
+  - name: jwt_token
+    value: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vZGFlc3VpdGUubG9jYWwvYXBpL3YxL20vYXV0aC9kZXZlbG9wZXIvbG9naW4iLCJpYXQiOjE3OTgzNjgzNzYsImV4cCI6MTc5ODM3MTk3NiwibmJmIjoxNzk4MzY4Mzc2LCJqdGkiOiJDeDhZbzZhM3FMNnM5aUtOIiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.uFgUvuQL5JGnTqykiCaYlfkIrYLdNka2ZKanPUD_8b0

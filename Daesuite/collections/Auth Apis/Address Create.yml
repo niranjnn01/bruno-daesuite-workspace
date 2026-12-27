@@ -1,0 +1,54 @@
+info:
+  name: Address Create
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{api_url}}/addresses"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "addresses",
+          "attributes": {
+            "addressLine1": "Kym 1",
+            "addressLine2": "Kym 2",
+            "city": "Kym",
+            "state": "Kl",
+            "postalCode": "695215",
+            "addressType": "work",
+            "isPrimary": true
+          },
+          "relationships":{
+              "country":{
+                  "data":{
+                      "id":"1",
+                      "type":"countries"
+                  }
+              }
+              ,"addressable": {
+                  "data": {
+                  "type": "offices",            
+                  "id": "11"
+                  }
+            }
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept

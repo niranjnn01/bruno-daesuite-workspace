@@ -1,0 +1,39 @@
+info:
+  name: Carousel Update
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{api_url}}/carousels/1"
+  headers:
+    - name: Accept
+      value: application/vnd.api+json
+    - name: Content-Type
+      value: application/vnd.api+json
+  body:
+    type: json
+    data: |-
+      {
+        "data": {
+          "type": "carousels",
+          "id": "1",
+          "attributes": {
+      //       "name": "Carousel Uno",
+            "is_active":true,
+            "show_title":true,
+            "show_excerpt":true,
+             "display_style":"default"
+          }
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+  omitHeaders:
+    - accept
